@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Kanyakubja Public School — Kanpur</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* ===== HERO ===== */
+.hero{height:100vh;background:var(--navy);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(200,151,42,0.14) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(192,57,43,0.09) 0%,transparent 50%),linear-gradient(140deg,#0a1628 0%,#1a2a4a 55%,#0a1628 100%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,151,42,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,42,0.04) 1px,transparent 1px);background-size:60px 60px;}
+#hero-particles{position:absolute;inset:0;overflow:hidden;}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:0.35}90%{opacity:0.35}100%{transform:translateY(-120px) rotate(720deg);opacity:0}}
+.hero-content{position:relative;z-index:2;padding:0 20px;}
+.hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:10px;letter-spacing:3px;padding:5px 18px;border-radius:2px;margin-bottom:24px;animation:fadeDown 1s ease both;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,96px);font-weight:900;color:#fff;line-height:1.02;animation:fadeUp 1s ease 0.2s both;}
+.hero-h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{font-family:'Cinzel',serif;font-size:clamp(12px,1.8vw,17px);color:rgba(255,255,255,0.5);letter-spacing:5px;margin:16px 0 28px;animation:fadeUp 1s ease 0.4s both;}
+.hero-desc{max-width:520px;margin:0 auto 40px;color:rgba(255,255,255,0.55);font-size:15.5px;line-height:1.85;animation:fadeUp 1s ease 0.6s both;}
+.hero-ctas{display:flex;gap:14px;justify-content:center;animation:fadeUp 1s ease 0.8s both;flex-wrap:wrap;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:2.5px;animation:scrollBounce 2s ease infinite;}
+.scroll-line{width:1px;height:52px;background:linear-gradient(to bottom,transparent,var(--gold));}
+@keyframes scrollBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(9px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ===== STATS ===== */
+.stats-bar{background:var(--gold);padding:22px 60px;display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--navy);display:block;line-height:1.1;}
+.stat-lbl{font-size:10.5px;font-weight:700;color:var(--navy);letter-spacing:1px;opacity:0.65;}
+
+/* ===== ABOUT SPLIT ===== */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-visual{position:relative;}
+.about-img{width:100%;height:460px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:110px;position:relative;overflow:hidden;}
+.about-img::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8972a' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/svg%3E");}
+.about-badge{position:absolute;bottom:-22px;right:-22px;width:104px;height:104px;border-radius:50%;background:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(200,151,42,0.45);}
+.about-badge .yr{font-size:30px;font-weight:900;color:var(--navy);font-family:'Playfair Display',serif;}
+.about-badge .est{font-size:9px;font-weight:700;color:var(--navy);letter-spacing:1.5px;}
+.features{display:flex;flex-direction:column;gap:18px;margin-top:32px;}
+.feat{display:flex;gap:14px;align-items:flex-start;}
+.feat-icon{width:42px;height:42px;border-radius:10px;background:var(--gold-pale);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.feat-text h4{font-size:14.5px;font-weight:700;color:var(--navy);}
+.feat-text p{font-size:13px;color:var(--gray);margin-top:2px;line-height:1.6;}
+
+/* ===== BIRTHDAY ===== */
+.bday-section{background:var(--navy);padding:90px 60px;position:relative;overflow:hidden;}
+.bday-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,151,42,0.09) 0%,transparent 70%);}
+#confetti-box{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.bday-inner{position:relative;z-index:2;text-align:center;}
+.bday-emoji{font-size:76px;display:block;animation:bdayPulse 2s ease infinite;margin-bottom:14px;}
+@keyframes bdayPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.1) rotate(5deg)}}
+.bday-title{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);color:var(--gold);font-weight:900;}
+.bday-sub{color:rgba(255,255,255,0.5);font-size:14.5px;margin:8px 0 44px;}
+.bday-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;max-width:960px;margin:0 auto;}
+.bday-card{background:rgba(255,255,255,0.04);border:1px solid rgba(200,151,42,0.2);border-radius:14px;padding:26px 16px;transition:all 0.35s;cursor:default;}
+.bday-card:hover{background:rgba(200,151,42,0.1);border-color:var(--gold);transform:translateY(-6px);}
+.bday-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--navy);margin:0 auto 14px;position:relative;}
+.bday-avatar .cake-icon{position:absolute;top:-8px;right:-8px;font-size:18px;animation:cakeSpin 4s linear infinite;}
+@keyframes cakeSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.bday-name{color:#fff;font-weight:600;font-size:14.5px;}
+.bday-cls{color:var(--gold);font-size:12px;margin-top:4px;}
+
+/* ===== TOPPER PREVIEW ===== */
+.toppers-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.tp-card{background:#fff;border-radius:16px;padding:28px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,0.07);transition:all 0.35s;}
+.tp-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.13);}
+.tp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.tp-card.r1::before{background:linear-gradient(90deg,#FFD700,#FFA500);}
+.tp-card.r2::before{background:linear-gradient(90deg,#C0C0C0,#A0A0A0);}
+.tp-card.r3::before{background:linear-gradient(90deg,#CD7F32,#A0522D);}
+.tp-badge{position:absolute;top:14px;right:14px;font-size:20px;}
+.tp-avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#fff;margin:0 auto 14px;border:3px solid transparent;}
+.tp-card.r1 .tp-avatar{border-color:#FFD700;box-shadow:0 0 22px rgba(255,215,0,0.35);}
+.tp-card.r2 .tp-avatar{border-color:#C0C0C0;}
+.tp-card.r3 .tp-avatar{border-color:#CD7F32;}
+.tp-name{font-weight:700;font-size:16px;color:var(--navy);}
+.tp-class{color:var(--gray);font-size:12.5px;margin:3px 0;}
+.tp-pct{display:inline-block;background:var(--navy);color:var(--gold);font-size:20px;font-weight:800;padding:5px 16px;border-radius:30px;margin-top:10px;font-family:'Playfair Display',serif;}
+.tp-card.r1 .tp-pct{background:linear-gradient(135deg,#FFD700,#FFA500);color:var(--navy);}
+
+/* ===== MESSAGES ===== */
+.msg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.msg-card{background:#fff;border-radius:16px;padding:34px 26px;position:relative;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,0.06);transition:all 0.35s;}
+.msg-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.11);}
+.msg-card::after{content:'"';position:absolute;top:8px;right:18px;font-size:110px;font-family:'Playfair Display',serif;color:rgba(200,151,42,0.07);line-height:1;font-weight:900;}
+.msg-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;border:3px solid var(--gold);}
+.msg-role{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px;}
+.msg-person{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);}
+.msg-line{width:38px;height:2px;background:var(--gold);margin:14px 0;}
+.msg-text{color:var(--gray);font-size:13.5px;line-height:1.85;position:relative;z-index:1;}
+
+/* ===== NOTICE PREVIEW ===== */
+.notice-layout{display:grid;grid-template-columns:2fr 1fr;gap:36px;align-items:start;}
+.notice-board-wrap{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,0.06);}
+.notice-hdr{background:var(--navy);padding:18px 26px;display:flex;align-items:center;gap:10px;}
+.notice-hdr h3{color:#fff;font-family:'Cinzel',serif;font-size:14.5px;}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:liveBlink 1.5s ease infinite;}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:0}}
+.notice-list{}
+.notice-item{display:flex;gap:14px;padding:15px 26px;border-bottom:1px solid var(--light);cursor:pointer;transition:background 0.2s;}
+.notice-item:hover{background:var(--light);}
+.notice-item:last-child{border-bottom:none;}
+.n-date{min-width:48px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:6px 4px;line-height:1.2;}
+.n-date .day{font-size:19px;display:block;font-family:'Playfair Display',serif;font-weight:900;color:var(--gold);}
+.n-date .mon{font-size:9.5px;font-weight:600;}
+.n-info h4{font-size:13.5px;color:var(--navy);font-weight:600;}
+.n-info p{font-size:12px;color:var(--gray);margin-top:3px;line-height:1.5;}
+.n-badge{display:inline-block;background:var(--gold-pale);color:var(--gold);border:1px solid var(--border);font-size:9.5px;padding:2px 8px;border-radius:20px;margin-top:5px;}
+.quick-links{display:flex;flex-direction:column;gap:12px;}
+.ql-item{background:#fff;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,0.05);transition:all 0.3s;cursor:pointer;}
+.ql-item:hover{transform:translateX(5px);box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.ql-icon{font-size:22px;}
+.ql-text h4{font-size:13px;font-weight:700;color:var(--navy);}
+.ql-text p{font-size:11px;color:var(--gray);}
+.ql-arr{margin-left:auto;color:var(--gold);font-size:18px;}
+
+/* ===== POPUP ===== */
+.bday-popup-overlay{position:fixed;inset:0;z-index:9000;background:rgba(10,22,40,0.92);display:flex;align-items:center;justify-content:center;animation:popOverlay 0.4s ease;}
+@keyframes popOverlay{from{opacity:0}to{opacity:1}}
+.bday-popup{background:var(--navy);border:1px solid var(--gold);border-radius:22px;padding:48px 52px;text-align:center;max-width:480px;width:90%;position:relative;animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes popIn{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-close{position:absolute;top:14px;right:18px;background:none;border:none;color:rgba(255,255,255,0.35);font-size:22px;cursor:pointer;transition:color 0.3s;line-height:1;}
+.popup-close:hover{color:var(--gold);}
+.popup-emoji-big{font-size:66px;display:block;margin-bottom:12px;animation:bdayPulse 2s ease infinite;}
+.popup-title{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold);font-weight:900;}
+.popup-names{color:rgba(255,255,255,0.8);font-size:15px;margin:12px 0;line-height:1.7;}
+.popup-msg{color:rgba(255,255,255,0.45);font-size:13px;margin-top:6px;}
+
+@media(max-width:768px){
+  .about-split,.toppers-preview-grid,.msg-grid,.notice-layout{grid-template-columns:1fr;}
+  .stats-bar{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- BIRTHDAY POPUP -->
+<div class="bday-popup-overlay" id="bdayPopup">
+  <div class="bday-popup">
+    <button class="popup-close" onclick="document.getElementById('bdayPopup').remove()">✕</button>
+    <span class="popup-emoji-big">🎂</span>
+    <div class="popup-title">Happy Birthday!</div>
+    <div class="popup-names" id="popup-names">Loading...</div>
+    <div class="popup-msg">Wishing all our birthday stars a joyful day! 🌟</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-emblem">K</div>
+    <div class="nav-title-wrap">
+      <div class="nav-school-name">KANYAKUBJA PUBLIC SCHOOL</div>
+      <div class="nav-tagline">EST. 1961 • KANPUR</div>
+    </div>
+  </a>
+  <ul class="nav-menu"></ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div id="hero-particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">EST. 1961 &nbsp;·&nbsp; CBSE AFFILIATED &nbsp;·&nbsp; KANPUR</div>
+    <h1 class="hero-h1">Kanyakubja<br><em>Public School</em></h1>
+    <div class="hero-sub">SHAPING MINDS &nbsp;·&nbsp; BUILDING FUTURES</div>
+    <p class="hero-desc">A premier institution of learning in Kanpur, nurturing excellence in academics, arts, and character since 1961. Where every child's potential is discovered and developed.</p>
+    <div class="hero-ctas">
+      <a href="about.html" class="btn btn-gold">Explore School</a>
+      <a href="contact.html" class="btn btn-outline-white">Apply for Admission</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>SCROLL</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar" id="stats-bar"></div>
+
+<!-- MARQUEE -->
+<div class="marquee-bar"><div class="marquee-track"></div></div>
+
+<!-- ABOUT -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="about-split">
+      <div class="about-visual reveal left">
+        <div class="about-img">🏫</div>
+        <div class="about-badge"><span class="yr">1961</span><span class="est">ESTD.</span></div>
+      </div>
+      <div class="reveal right">
+        <span class="section-tag">WHO WE ARE</span>
+        <h2 class="section-title">A Legacy of<br>Academic Excellence</h2>
+        <div class="section-line"></div>
+        <p style="color:var(--gray);line-height:1.9;font-size:15px;margin-top:18px;">
+          Kanya Kubja Education Trust, registered under the Societies Registration Act XXI of 1860, was established in 1961. Our school at The Mall, Kanpur has been a beacon of quality education, molding generations into responsible citizens.
+        </p>
+        <div class="features">
+          <div class="feat"><div class="feat-icon">📚</div><div class="feat-text"><h4>CBSE Curriculum</h4><p>Comprehensive Class I–XII following CBSE standards with modern pedagogies</p></div></div>
+          <div class="feat"><div class="feat-icon">🏆</div><div class="feat-text"><h4>Consistent Board Toppers</h4><p>Students consistently achieve top ranks in board examinations year after year</p></div></div>
+          <div class="feat"><div class="feat-icon">🎨</div><div class="feat-text"><h4>Rich Co-curricular Life</h4><p>Sports, arts, music, debate and numerous extracurricular programs</p></div></div>
+          <div class="feat"><div class="feat-icon">🔬</div><div class="feat-text"><h4>Modern Infrastructure</h4><p>State-of-the-art labs, library, smart classrooms and sports facilities</p></div></div>
+        </div>
+        <a href="about.html" class="btn btn-gold" style="margin-top:28px;">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIRTHDAY -->
+<section class="bday-section">
+  <div class="bday-bg"></div>
+  <div id="confetti-box"></div>
+  <div class="bday-inner">
+    <span class="bday-emoji">🎉</span>
+    <div class="bday-title">Happy Birthday!</div>
+    <div class="bday-sub" id="bday-month-label">Celebrating our stars this month</div>
+    <div class="bday-grid" id="bday-grid"></div>
+  </div>
+</section>
+
+<!-- TOPPERS PREVIEW -->
+<section class="section" style="background:var(--light);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">ACADEMIC EXCELLENCE</span>
+      <h2 class="section-title">Our Star Toppers</h2>
+      <div class="section-line center"></div>
+      <p class="section-sub">Celebrating students who have made KKPS proud with outstanding academic achievements</p>
+    </div>
+    <div class="toppers-preview-grid" id="topper-preview"></div>
+    <div style="text-align:center;margin-top:40px;"><a href="toppers.html" class="btn btn-navy">View All Toppers →</a></div>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">LEADERSHIP SPEAKS</span>
+      <h2 class="section-title">Messages From Our Leaders</h2>
+      <div class="section-line center"></div>
+    </div>
+    <div class="msg-grid">
+      <div class="msg-card reveal"><div class="msg-avatar">👨‍💼</div><div class="msg-role">Chairman's Message</div><div class="msg-person">Shri. K.K. Shukla</div><div class="msg-line"></div><p class="msg-text">"My heart fills with pride and pleasure as I perceive the progress being made at Kanya Kubja Public School. We are delighted that you are considering KKPS for your child's future. Our commitment to excellence has remained unwavering since 1961."</p></div>
+      <div class="msg-card reveal" data-delay="0.15"><div class="msg-avatar">👩‍🏫</div><div class="msg-role">Principal's Message</div><div class="msg-person">Mrs. Rekha Tiwari</div><div class="msg-line"></div><p class="msg-text">"A good school is a social institution that reflects the standard of the society. It exhorts and utilizes the hidden talents of its pupils for their fullest possible upliftment and progress. We strive every day to bring out the best in each child."</p></div>
+      <div class="msg-card reveal" data-delay="0.3"><div class="msg-avatar">👨‍🎓</div><div class="msg-role">School Captain's Message</div><div class="msg-person">Anirudh Mishra</div><div class="msg-line"></div><p class="msg-text">"Being the School Captain of KKPS is a privilege I cherish deeply. Our school has given me confidence, knowledge and values to face the world. Together, we represent the spirit of excellence and brotherhood that defines KKPS."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICES PREVIEW -->
+<section class="section" style="background:var(--light);">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">LATEST UPDATES</span>
+      <h2 class="section-title">Notice Board</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="notice-layout">
+      <div class="reveal">
+        <div class="notice-board-wrap">
+          <div class="notice-hdr"><div class="live-dot"></div><h3>School Announcements</h3></div>
+          <div class="notice-list" id="notice-list"></div>
+        </div>
+        <a href="notices.html" class="btn btn-navy" style="margin-top:20px;display:inline-flex;">See All Notices →</a>
+      </div>
+      <div class="reveal right">
+        <div class="quick-links">
+          <div class="ql-item"><span class="ql-icon">📋</span><div class="ql-text"><h4>Fee Structure 2025-26</h4><p>Download PDF</p></div><span class="ql-arr">→</span></div>
+          <div class="ql-item"><span class="ql-icon">📅</span><div class="ql-text"><h4>Holiday List 2025</h4><p>View all holidays</p></div><span class="ql-arr">→</span></div>
+          <div class="ql-item"><span class="ql-icon">🏫</span><div class="ql-text"><h4>School Uniform</h4><p>Dress code details</p></div><span class="ql-arr">→</span></div>
+          <div class="ql-item"><span class="ql-icon">📜</span><div class="ql-text"><h4>Mandatory Disclosure</h4><p>CBSE compliance docs</p></div><span class="ql-arr">→</span></div>
+          <a href="contact.html" class="ql-item" style="background:var(--navy);text-decoration:none;"><span class="ql-icon">🎓</span><div class="ql-text"><h4 style="color:var(--gold);">Apply for Admission</h4><p style="color:rgba(255,255,255,0.5);">Session 2025-26 open</p></div><span class="ql-arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Render Stats
+const statsBar = document.getElementById('stats-bar');
+if(statsBar) {
+  statsBar.innerHTML = KKPS.stats.map(s=>`
+    <div class="stat-item">
+      <span class="stat-num" data-count="${s.num}" data-suffix="${s.suffix}">0${s.suffix}</span>
+      <span class="stat-lbl">${s.label}</span>
+    </div>`).join('');
+}
+
+// Render Birthdays
+const bdayGrid = document.getElementById('bday-grid');
+const now = new Date();
+const monthName = now.toLocaleString('en-US',{month:'long'});
+document.getElementById('bday-month-label').textContent = `Celebrating our stars born in ${monthName} ${now.getFullYear()}`;
+if(bdayGrid) {
+  bdayGrid.innerHTML = KKPS.birthdays.map(b=>`
+    <div class="bday-card reveal">
+      <div class="bday-avatar">
+        ${b.img ? `<img src="${b.img}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : b.name.charAt(0)}
+        <span class="cake-icon">🎂</span>
+      </div>
+      <div class="bday-name">${b.name}</div>
+      <div class="bday-cls">${b.cls} &nbsp;·&nbsp; ${b.date}</div>
+    </div>`).join('');
+}
+
+// Popup names
+document.getElementById('popup-names').innerHTML = KKPS.birthdays.slice(0,4).map(b=>`🎉 ${b.name}`).join('<br>');
+setTimeout(()=>{ const p=document.getElementById('bdayPopup'); if(p)p.style.opacity='0'; p.style.transition='opacity 0.5s'; setTimeout(()=>p&&p.remove(),600); }, 5000);
+
+// Topper preview (top 3 class X)
+const tGrid = document.getElementById('topper-preview');
+const ranks = ['r1','r2','r3'];
+const badges = ['🥇','🥈','🥉'];
+if(tGrid) {
+  tGrid.innerHTML = KKPS.toppers_x.slice(0,3).map((t,i)=>`
+    <div class="tp-card ${ranks[i]} reveal" data-delay="${i*0.1}">
+      <div class="tp-badge">${badges[i]}</div>
+      <div class="tp-avatar">
+        ${t.img ? `<img src="${t.img}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">` : t.name.charAt(0)}
+      </div>
+      <div class="tp-name">${t.name}</div>
+      <div class="tp-class">Class X &nbsp;·&nbsp; ${t.year}</div>
+      <div class="tp-pct">${t.pct}%</div>
+    </div>`).join('');
+}
+
+// Notice list (top 4)
+const nList = document.getElementById('notice-list');
+if(nList) {
+  nList.innerHTML = KKPS.notices.slice(0,4).map(n=>`
+    <div class="notice-item">
+      <div class="n-date"><span class="day">${n.date}</span><span class="mon">${n.month}</span></div>
+      <div class="n-info"><h4>${n.title}</h4><p>${n.desc}</p><span class="n-badge">${n.badge}</span></div>
+    </div>`).join('');
+}
+
+// Confetti + Particles
+createConfetti('confetti-box', 45);
+createParticles('hero-particles', 28);
+</script>
+</body>
+</html>

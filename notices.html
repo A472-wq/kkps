@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Notices & Events — Kanyakubja Public School</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.notices-layout{display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:start;}
+.all-notices{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,0.07);}
+.an-header{background:var(--navy);padding:22px 30px;display:flex;align-items:center;justify-content:space-between;}
+.an-header h3{color:#fff;font-family:'Cinzel',serif;font-size:16px;}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:liveBlink 1.5s ease infinite;}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:0}}
+.notice-entry{display:flex;gap:18px;padding:20px 30px;border-bottom:1px solid var(--light);cursor:pointer;transition:all 0.25s;position:relative;}
+.notice-entry:last-child{border-bottom:none;}
+.notice-entry:hover{background:var(--light);padding-left:36px;}
+.nd{min-width:54px;text-align:center;background:var(--navy);color:#fff;border-radius:10px;padding:8px 4px;line-height:1.2;flex-shrink:0;}
+.nd .day{font-size:22px;display:block;font-family:'Playfair Display',serif;font-weight:900;color:var(--gold);}
+.nd .mon{font-size:10px;font-weight:600;}
+.ni h4{font-size:15px;color:var(--navy);font-weight:700;}
+.ni p{font-size:13px;color:var(--gray);margin-top:4px;line-height:1.6;}
+.ni .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:10px;font-weight:700;margin-top:6px;}
+.badge.Event{background:rgba(69,183,209,0.1);color:#2980b9;border:1px solid rgba(69,183,209,0.3);}
+.badge.Important{background:rgba(192,57,43,0.1);color:#c0392b;border:1px solid rgba(192,57,43,0.3);}
+.badge.Academic{background:rgba(200,151,42,0.1);color:var(--gold);border:1px solid var(--border);}
+.badge.Admissions{background:rgba(39,174,96,0.1);color:#27ae60;border:1px solid rgba(39,174,96,0.3);}
+.badge.Holiday{background:rgba(142,68,173,0.1);color:#8e44ad;border:1px solid rgba(142,68,173,0.3);}
+
+.calendar-widget{background:var(--navy);border-radius:18px;padding:28px 24px;box-shadow:0 3px 18px rgba(0,0,0,0.1);}
+.cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.cal-month{color:var(--gold);font-family:'Cinzel',serif;font-size:15px;font-weight:700;}
+.cal-nav{background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.6);width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.cal-nav:hover{background:var(--gold-pale);color:var(--gold);}
+.cal-days-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;}
+.cal-days-hdr span{text-align:center;color:rgba(255,255,255,0.35);font-size:11px;font-weight:600;padding:4px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:12.5px;color:rgba(255,255,255,0.55);cursor:default;transition:all 0.2s;position:relative;}
+.cal-day.today{background:var(--gold);color:var(--navy)!important;font-weight:700;}
+.cal-day.has-event{color:#fff;}
+.cal-day.has-event::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--gold);}
+.cal-day.today::after{background:var(--navy)!important;}
+.cal-day.empty{opacity:0;}
+
+.events-list{margin-top:22px;}
+.events-list h4{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:14px;}
+.ev-item{display:flex;gap:10px;margin-bottom:12px;padding:10px;background:rgba(255,255,255,0.04);border-radius:8px;cursor:pointer;transition:all 0.2s;}
+.ev-item:hover{background:rgba(200,151,42,0.1);}
+.ev-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.ev-info h5{color:#fff;font-size:13px;font-weight:600;}
+.ev-info span{color:rgba(255,255,255,0.4);font-size:11px;}
+
+@media(max-width:768px){.notices-layout{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="navbar"><a class="nav-logo" href="index.html"><div class="nav-emblem">K</div><div class="nav-title-wrap"><div class="nav-school-name">KANYAKUBJA PUBLIC SCHOOL</div><div class="nav-tagline">EST. 1961 • KANPUR</div></div></a><ul class="nav-menu"></ul><div class="hamburger"><span></span><span></span><span></span></div></nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div><div class="page-header-grid"></div>
+  <div class="page-header-content">
+    <div class="ph-tag">LATEST UPDATES</div>
+    <h1 class="ph-title">Notices & <span>Events</span></h1>
+    <p class="ph-sub">Stay informed with all school announcements and upcoming events</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span class="current">Notices</span></div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--light);">
+  <div class="container">
+    <div class="notices-layout">
+      <div class="reveal">
+        <div class="all-notices">
+          <div class="an-header"><h3>All Announcements</h3><div class="live-dot"></div></div>
+          <div id="all-notices-list"></div>
+        </div>
+      </div>
+      <div class="reveal right">
+        <div class="calendar-widget">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="calNav(-1)">‹</button>
+            <div class="cal-month" id="cal-month"></div>
+            <button class="cal-nav" onclick="calNav(1)">›</button>
+          </div>
+          <div class="cal-days-hdr">
+            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="events-list">
+            <h4>UPCOMING EVENTS</h4>
+            <div id="ev-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+// Notices
+document.getElementById('all-notices-list').innerHTML=KKPS.notices.map(n=>`
+  <div class="notice-entry">
+    <div class="nd"><span class="day">${n.date}</span><span class="mon">${n.month}</span></div>
+    <div class="ni">
+      <h4>${n.title}</h4>
+      <p>${n.desc}</p>
+      <span class="badge ${n.badge}">${n.badge}</span>
+    </div>
+  </div>`).join('');
+
+// Calendar
+let calDate=new Date();
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal(){
+  const y=calDate.getFullYear(),m=calDate.getMonth();
+  document.getElementById('cal-month').textContent=months[m]+' '+y;
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  let html='';
+  for(let i=0;i<first;i++) html+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=days;d++){
+    const isToday=d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear();
+    const hasEvent=[15,20,10].includes(d);
+    html+=`<div class="cal-day ${isToday?'today':''} ${hasEvent?'has-event':''}">${d}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+  document.getElementById('ev-list').innerHTML=KKPS.notices.slice(0,4).map(n=>`
+    <div class="ev-item">
+      <div class="ev-dot" style="background:var(--gold)"></div>
+      <div class="ev-info"><h5>${n.title}</h5><span>${n.date} ${n.month}</span></div>
+    </div>`).join('');
+}
+function calNav(dir){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+dir,1);renderCal();}
+renderCal();
+</script>
+</body>
+</html>

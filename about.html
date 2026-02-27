@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us — Kanyakubja Public School</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.story-img{width:100%;height:440px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:100px;position:relative;overflow:hidden;}
+.story-img::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8972a' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4z'/%3E%3C/g%3E%3C/svg%3E");}
+.timeline{position:relative;padding-left:32px;margin-top:24px;}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent);}
+.tl-item{position:relative;margin-bottom:28px;}
+.tl-item::before{content:'';position:absolute;left:-28px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);}
+.tl-year{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.tl-text{font-size:14px;color:var(--gray);margin-top:3px;line-height:1.6;}
+
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.val-card{background:#fff;border-radius:16px;padding:30px 24px;text-align:center;box-shadow:0 3px 18px rgba(0,0,0,0.07);transition:all 0.35s;}
+.val-card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,0.12);}
+.val-icon{font-size:44px;display:block;margin-bottom:14px;}
+.val-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.val-desc{color:var(--gray);font-size:13.5px;line-height:1.7;}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+.team-card{background:#fff;border-radius:16px;padding:28px 20px;text-align:center;box-shadow:0 3px 18px rgba(0,0,0,0.07);transition:all 0.35s;}
+.team-card:hover{transform:translateY(-6px);}
+.tc-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;border:3px solid var(--gold);}
+.tc-name{font-weight:700;font-size:15.5px;color:var(--navy);}
+.tc-role{color:var(--gold);font-size:12px;margin-top:4px;}
+.tc-dept{color:var(--gray);font-size:12px;margin-top:2px;}
+
+@media(max-width:768px){.about-story,.values-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="navbar"><a class="nav-logo" href="index.html"><div class="nav-emblem">K</div><div class="nav-title-wrap"><div class="nav-school-name">KANYAKUBJA PUBLIC SCHOOL</div><div class="nav-tagline">EST. 1961 • KANPUR</div></div></a><ul class="nav-menu"></ul><div class="hamburger"><span></span><span></span><span></span></div></nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div><div class="page-header-grid"></div>
+  <div class="page-header-content">
+    <div class="ph-tag">OUR STORY</div>
+    <h1 class="ph-title">About <span>KKPS</span></h1>
+    <p class="ph-sub">A legacy of excellence spanning over six decades</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span class="current">About Us</span></div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="about-story">
+      <div class="reveal left">
+        <div class="story-img">🏫</div>
+      </div>
+      <div class="reveal right">
+        <span class="section-tag">OUR HERITAGE</span>
+        <h2 class="section-title">63 Years of<br>Shaping Futures</h2>
+        <div class="section-line"></div>
+        <p style="color:var(--gray);line-height:1.9;font-size:15px;margin-top:18px;">
+          Kanya Kubja Education Trust, registered under the Societies Registration Act XXI of 1860, established Kanyakubja Public School in 1961 at The Mall, Kanpur — one of the most prestigious addresses in the city.
+        </p>
+        <p style="color:var(--gray);line-height:1.9;font-size:15px;margin-top:14px;">
+          Over the decades, KKPS has grown from a small educational initiative to a full-fledged CBSE-affiliated school serving thousands of students from Kanpur and surrounding regions.
+        </p>
+        <div class="timeline" style="margin-top:28px;">
+          <div class="tl-item"><div class="tl-year">1961</div><div class="tl-text">Kanya Kubja Education Trust established; school founded at The Mall</div></div>
+          <div class="tl-item"><div class="tl-year">1975</div><div class="tl-text">Expanded to full High School classes X & XII</div></div>
+          <div class="tl-item"><div class="tl-year">1990</div><div class="tl-text">Science and Commerce streams introduced in Class XI</div></div>
+          <div class="tl-item"><div class="tl-year">2005</div><div class="tl-text">Computer labs and digital classrooms established</div></div>
+          <div class="tl-item"><div class="tl-year">2024</div><div class="tl-text">63 years of excellence — 98%+ board results consistently</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--light);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">WHAT WE STAND FOR</span>
+      <h2 class="section-title">Our Values</h2>
+      <div class="section-line center"></div>
+    </div>
+    <div class="values-grid">
+      <div class="val-card reveal"><span class="val-icon">🎯</span><div class="val-name">Excellence</div><div class="val-desc">We pursue academic and personal excellence in everything we do, setting high standards for every student.</div></div>
+      <div class="val-card reveal" data-delay="0.1"><span class="val-icon">🤝</span><div class="val-name">Integrity</div><div class="val-desc">We foster honesty, transparency and ethical behavior as the foundation of character building.</div></div>
+      <div class="val-card reveal" data-delay="0.2"><span class="val-icon">🌱</span><div class="val-name">Growth</div><div class="val-desc">We believe every student has unique potential that can be nurtured through the right environment.</div></div>
+      <div class="val-card reveal" data-delay="0.3"><span class="val-icon">🌍</span><div class="val-name">Responsibility</div><div class="val-desc">We prepare students to be responsible citizens who contribute positively to society.</div></div>
+      <div class="val-card reveal" data-delay="0.4"><span class="val-icon">💡</span><div class="val-name">Innovation</div><div class="val-desc">We encourage curiosity, creativity and innovative thinking in academics and extracurriculars.</div></div>
+      <div class="val-card reveal" data-delay="0.5"><span class="val-icon">❤️</span><div class="val-name">Compassion</div><div class="val-desc">We cultivate empathy, kindness and care for others as essential human values.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">OUR TEAM</span>
+      <h2 class="section-title">Teaching Staff</h2>
+      <div class="section-line center"></div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="tc-avatar">👩‍🏫</div><div class="tc-name">Mrs. Rekha Tiwari</div><div class="tc-role">Principal</div><div class="tc-dept">Administration</div></div>
+      <div class="team-card reveal" data-delay="0.1"><div class="tc-avatar">👨‍🔬</div><div class="tc-name">Mr. Anil Verma</div><div class="tc-role">Vice Principal</div><div class="tc-dept">Science Dept.</div></div>
+      <div class="team-card reveal" data-delay="0.2"><div class="tc-avatar">👩‍💻</div><div class="tc-name">Mrs. Sunita Gupta</div><div class="tc-role">Senior Teacher</div><div class="tc-dept">Mathematics</div></div>
+      <div class="team-card reveal" data-delay="0.3"><div class="tc-avatar">👨‍🎨</div><div class="tc-name">Mr. Raj Sharma</div><div class="tc-role">Senior Teacher</div><div class="tc-dept">Hindi & Arts</div></div>
+      <div class="team-card reveal" data-delay="0.4"><div class="tc-avatar">👩‍🔬</div><div class="tc-name">Mrs. Priya Singh</div><div class="tc-role">Teacher</div><div class="tc-dept">Chemistry</div></div>
+      <div class="team-card reveal" data-delay="0.5"><div class="tc-avatar">👨‍💼</div><div class="tc-name">Mr. Deepak Mishra</div><div class="tc-role">Teacher</div><div class="tc-dept">Commerce</div></div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/main.js"></script>
+</body>
+</html>

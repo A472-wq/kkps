@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Dashboard — KKPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#1a2a4a;--gold:#c8972a;--gold-light:#f0c95e;--cream:#faf6ef;--light:#f3f0ea;--white:#fff;--gray:#6b7280;--green:#22c55e;--red:#ef4444;--border:rgba(200,151,42,0.2);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--navy);}
+input,textarea,select,button{font-family:'DM Sans',sans-serif;}
+
+/* ===== LOGIN ===== */
+#login-screen{position:fixed;inset:0;z-index:9999;background:var(--navy);display:flex;align-items:center;justify-content:center;}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(200,151,42,0.12) 0%,transparent 60%);background-image:linear-gradient(rgba(200,151,42,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,42,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.login-box{position:relative;z-index:2;background:rgba(255,255,255,0.04);border:1px solid rgba(200,151,42,0.25);border-radius:22px;padding:52px 48px;width:420px;max-width:95%;text-align:center;backdrop-filter:blur(10px);}
+.login-emblem{width:64px;height:64px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:28px;font-weight:700;color:var(--navy);margin:0 auto 18px;}
+.login-title{font-family:'Playfair Display',serif;font-size:26px;color:var(--white);margin-bottom:4px;}
+.login-sub{color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:32px;}
+.login-field{position:relative;margin-bottom:16px;}
+.login-field input{width:100%;padding:13px 16px 13px 44px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.12);border-radius:10px;color:#fff;font-size:14.5px;outline:none;transition:all 0.3s;}
+.login-field input:focus{border-color:var(--gold);background:rgba(255,255,255,0.1);}
+.login-field input::placeholder{color:rgba(255,255,255,0.3);}
+.field-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;opacity:0.5;}
+.login-btn{width:100%;padding:13px;background:var(--gold);border:none;border-radius:10px;color:var(--navy);font-size:15px;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:6px;}
+.login-btn:hover{background:var(--gold-light);transform:translateY(-2px);}
+.login-error{color:#ef4444;font-size:13px;margin-top:10px;display:none;}
+.login-hint{color:rgba(255,255,255,0.25);font-size:11px;margin-top:20px;}
+
+/* ===== DASHBOARD LAYOUT ===== */
+#dashboard{display:none;}
+.dash-layout{display:flex;min-height:100vh;}
+
+/* Sidebar */
+.sidebar{width:250px;background:var(--navy);min-height:100vh;flex-shrink:0;position:fixed;left:0;top:0;bottom:0;z-index:100;overflow-y:auto;transition:transform 0.3s;}
+.sidebar-head{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.sb-logo{display:flex;align-items:center;gap:10px;}
+.sb-emblem{width:36px;height:36px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;color:var(--navy);font-size:15px;flex-shrink:0;}
+.sb-title{color:#fff;font-size:11.5px;font-weight:600;line-height:1.4;}
+.sb-title span{color:var(--gold);font-size:9.5px;display:block;letter-spacing:1.5px;}
+.sidebar-nav{padding:14px 0;}
+.nav-section-label{padding:10px 20px 6px;color:rgba(255,255,255,0.3);font-size:9.5px;letter-spacing:2px;font-weight:700;text-transform:uppercase;}
+.sb-link{display:flex;align-items:center;gap:10px;padding:10px 20px;color:rgba(255,255,255,0.6);font-size:13.5px;cursor:pointer;transition:all 0.22s;border-left:3px solid transparent;}
+.sb-link:hover{color:var(--gold);background:rgba(200,151,42,0.07);border-left-color:var(--gold);}
+.sb-link.active{color:var(--gold);background:rgba(200,151,42,0.1);border-left-color:var(--gold);font-weight:600;}
+.sb-icon{font-size:17px;width:22px;text-align:center;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.06);}
+.preview-btn{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.5);font-size:13px;cursor:pointer;padding:8px 0;transition:color 0.2s;}
+.preview-btn:hover{color:var(--gold);}
+.logout-btn{display:flex;align-items:center;gap:8px;color:rgba(239,68,68,0.7);font-size:13px;cursor:pointer;padding:8px 0;margin-top:6px;transition:color 0.2s;}
+.logout-btn:hover{color:#ef4444;}
+
+/* Main */
+.dash-main{flex:1;margin-left:250px;padding:0;}
+
+/* Top bar */
+.topbar{background:#fff;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:50;}
+.tb-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);}
+.tb-right{display:flex;align-items:center;gap:12px;}
+.save-all-btn{background:var(--green);color:#fff;padding:9px 22px;border:none;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:6px;}
+.save-all-btn:hover{background:#16a34a;transform:translateY(-1px);}
+.saved-toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:14px;z-index:999;transform:translateY(80px);transition:transform 0.4s;display:flex;align-items:center;gap:8px;}
+.saved-toast.show{transform:translateY(0);}
+
+/* Pages */
+.dash-page{display:none;padding:28px 32px;}
+.dash-page.active{display:block;}
+
+/* Section header */
+.dp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.dp-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+.dp-sub{color:var(--gray);font-size:13.5px;margin-top:2px;}
+.add-btn{background:var(--navy);color:#fff;padding:9px 20px;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:6px;}
+.add-btn:hover{background:var(--navy2);}
+
+/* Cards */
+.edit-card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:16px;border:1.5px solid transparent;transition:border-color 0.2s;}
+.edit-card:hover{border-color:var(--border);}
+.ec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.ec-title{font-weight:700;font-size:15px;}
+.ec-actions{display:flex;gap:8px;}
+.del-btn{background:rgba(239,68,68,0.09);color:#ef4444;border:1px solid rgba(239,68,68,0.2);padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.del-btn:hover{background:rgba(239,68,68,0.18);}
+
+/* Form elements */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.field-row.one{grid-template-columns:1fr;}
+.field-row.three{grid-template-columns:1fr 1fr 1fr;}
+.field-group{display:flex;flex-direction:column;gap:5px;}
+.field-group label{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:1px;text-transform:uppercase;}
+.field-group input,.field-group select,.field-group textarea{padding:9px 13px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:13.5px;color:var(--navy);outline:none;transition:all 0.25s;background:#fafafa;}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(200,151,42,0.1);}
+.field-group textarea{height:80px;resize:vertical;}
+
+/* Image upload */
+.img-upload{border:2px dashed #e5e7eb;border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:all 0.3s;background:#fafafa;position:relative;}
+.img-upload:hover{border-color:var(--gold);background:rgba(200,151,42,0.04);}
+.img-upload input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.img-upload .up-icon{font-size:28px;display:block;margin-bottom:6px;}
+.img-upload p{font-size:12.5px;color:var(--gray);}
+.img-preview{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin:0 auto 8px;display:block;}
+
+/* Toggle */
+.toggle-wrap{display:flex;align-items:center;gap:10px;}
+.toggle{width:44px;height:24px;background:#e5e7eb;border-radius:12px;position:relative;cursor:pointer;transition:background 0.3s;}
+.toggle.on{background:var(--green);}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left 0.3s;box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+.toggle.on::after{left:23px;}
+.toggle-label{font-size:13px;color:var(--gray);}
+
+/* Notice badge selector */
+.badge-select{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.badge-opt{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all 0.2s;}
+.badge-opt.selected{border-color:currentColor;}
+.badge-opt.Event{background:rgba(69,183,209,0.1);color:#2980b9;}
+.badge-opt.Important{background:rgba(192,57,43,0.1);color:#c0392b;}
+.badge-opt.Academic{background:rgba(200,151,42,0.1);color:var(--gold);}
+.badge-opt.Admissions{background:rgba(39,174,96,0.1);color:#27ae60;}
+.badge-opt.Holiday{background:rgba(142,68,173,0.1);color:#8e44ad;}
+
+/* Stats overview */
+.stats-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat-ov{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.stat-ov .so-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--navy);}
+.stat-ov .so-label{color:var(--gray);font-size:12px;margin-top:2px;}
+.stat-ov .so-icon{font-size:26px;float:right;margin-top:-6px;}
+
+/* Announcement list */
+.ann-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fafafa;border:1.5px solid #e5e7eb;border-radius:9px;margin-bottom:8px;}
+.ann-item input{flex:1;border:none;background:transparent;font-size:13.5px;color:var(--navy);outline:none;}
+.ann-del{background:none;border:none;color:#ef4444;font-size:18px;cursor:pointer;opacity:0.6;transition:opacity 0.2s;}
+.ann-del:hover{opacity:1;}
+.ann-handle{cursor:grab;color:var(--gray);font-size:18px;opacity:0.5;}
+
+/* Settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.setting-card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+.setting-card h4{font-weight:700;font-size:15px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--light);}
+
+/* Password change */
+.pwd-strength{height:4px;border-radius:2px;background:#e5e7eb;margin-top:6px;overflow:hidden;}
+.pwd-bar{height:100%;border-radius:2px;transition:all 0.3s;width:0;}
+
+@media(max-width:768px){.sidebar{transform:translateX(-100%);}.dash-main{margin-left:0;}.stats-overview{grid-template-columns:1fr 1fr;}.field-row{grid-template-columns:1fr;}.settings-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-emblem">K</div>
+    <div class="login-title">Admin Dashboard</div>
+    <div class="login-sub">Kanyakubja Public School &nbsp;·&nbsp; Authorized Access Only</div>
+    <div class="login-field"><span class="field-icon">👤</span><input type="text" id="login-user" placeholder="Username" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="login-field"><span class="field-icon">🔒</span><input type="password" id="login-pass" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="login-btn" onclick="doLogin()">Login to Dashboard</button>
+    <div class="login-error" id="login-error">❌ Invalid username or password</div>
+    <div class="login-hint">Default: admin / kkps2025</div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="dashboard">
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <div class="sb-logo">
+        <div class="sb-emblem">K</div>
+        <div class="sb-title">KKPS Admin<span>DASHBOARD</span></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="sb-link active" data-page="overview"><span class="sb-icon">📊</span> Overview</div>
+      <div class="nav-section-label">Content</div>
+      <div class="sb-link" data-page="announcements"><span class="sb-icon">📢</span> Announcements</div>
+      <div class="sb-link" data-page="notices"><span class="sb-icon">📋</span> Notices & Events</div>
+      <div class="sb-link" data-page="birthdays"><span class="sb-icon">🎂</span> Birthdays</div>
+      <div class="sb-link" data-page="toppers"><span class="sb-icon">🏆</span> Toppers</div>
+      <div class="sb-link" data-page="gallery"><span class="sb-icon">🖼️</span> Gallery</div>
+      <div class="nav-section-label">School</div>
+      <div class="sb-link" data-page="school-info"><span class="sb-icon">🏫</span> School Info</div>
+      <div class="sb-link" data-page="settings"><span class="sb-icon">⚙️</span> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="preview-btn" onclick="window.open('index.html','_blank')">🌐 Preview Website</div>
+      <div class="logout-btn" onclick="logout()">🚪 Logout</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <div class="topbar">
+      <div>
+        <div class="tb-title" id="tb-title">Overview</div>
+        <div style="color:var(--gray);font-size:12px;margin-top:2px;" id="tb-sub">Welcome back, Admin</div>
+      </div>
+      <div class="tb-right">
+        <button class="save-all-btn" onclick="saveAll()">💾 Save All Changes</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW PAGE -->
+    <div class="dash-page active" id="page-overview">
+      <div class="stats-overview">
+        <div class="stat-ov"><span class="so-icon">🎂</span><div class="so-num" id="ov-bday">0</div><div class="so-label">Birthdays This Month</div></div>
+        <div class="stat-ov"><span class="so-icon">📋</span><div class="so-num" id="ov-notices">0</div><div class="so-label">Active Notices</div></div>
+        <div class="stat-ov"><span class="so-icon">🏆</span><div class="so-num" id="ov-toppers">0</div><div class="so-label">Toppers Listed</div></div>
+        <div class="stat-ov"><span class="so-icon">📢</span><div class="so-num" id="ov-ann">0</div><div class="so-label">Announcements</div></div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+        <h3 style="font-family:'Playfair Display',serif;font-size:18px;margin-bottom:18px;">Quick Actions</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div onclick="gotoPage('birthdays')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">🎂</div><div style="font-weight:700;font-size:13px;">Add Birthday</div></div>
+          <div onclick="gotoPage('notices')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">📋</div><div style="font-weight:700;font-size:13px;">Add Notice</div></div>
+          <div onclick="gotoPage('toppers')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">🏆</div><div style="font-weight:700;font-size:13px;">Update Toppers</div></div>
+          <div onclick="gotoPage('announcements')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">📢</div><div style="font-weight:700;font-size:13px;">Edit Announcements</div></div>
+          <div onclick="gotoPage('gallery')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">🖼️</div><div style="font-weight:700;font-size:13px;">Manage Gallery</div></div>
+          <div onclick="gotoPage('school-info')" style="padding:20px;background:var(--light);border-radius:12px;cursor:pointer;text-align:center;transition:all 0.25s;" onmouseover="this.style.background='rgba(200,151,42,0.1)'" onmouseout="this.style.background='var(--light)'"><div style="font-size:32px;margin-bottom:8px;">🏫</div><div style="font-weight:700;font-size:13px;">School Info</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS PAGE -->
+    <div class="dash-page" id="page-announcements">
+      <div class="dp-header">
+        <div><div class="dp-title">Announcements</div><div class="dp-sub">These appear in the scrolling ticker on the website</div></div>
+        <button class="add-btn" onclick="addAnnouncement()">+ Add New</button>
+      </div>
+      <div class="edit-card">
+        <div id="ann-list"></div>
+        <button class="add-btn" style="margin-top:10px;background:var(--light);color:var(--navy);" onclick="addAnnouncement()">+ Add Announcement</button>
+      </div>
+    </div>
+
+    <!-- NOTICES PAGE -->
+    <div class="dash-page" id="page-notices">
+      <div class="dp-header">
+        <div><div class="dp-title">Notices & Events</div><div class="dp-sub">Manage school announcements and events</div></div>
+        <button class="add-btn" onclick="addNotice()">+ Add Notice</button>
+      </div>
+      <div id="notices-list"></div>
+    </div>
+
+    <!-- BIRTHDAYS PAGE -->
+    <div class="dash-page" id="page-birthdays">
+      <div class="dp-header">
+        <div><div class="dp-title">Birthday Entries</div><div class="dp-sub">These appear on the homepage birthday section</div></div>
+        <button class="add-btn" onclick="addBirthday()">+ Add Birthday</button>
+      </div>
+      <div id="bdays-list"></div>
+    </div>
+
+    <!-- TOPPERS PAGE -->
+    <div class="dash-page" id="page-toppers">
+      <div class="dp-header">
+        <div><div class="dp-title">Toppers</div><div class="dp-sub">Manage Class X and XII board toppers</div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="add-btn" onclick="addTopper('x')">+ Class X</button>
+          <button class="add-btn" onclick="addTopper('xii')">+ Class XII</button>
+        </div>
+      </div>
+      <h4 style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1.5px;margin-bottom:12px;">CLASS X TOPPERS</h4>
+      <div id="toppers-x-list"></div>
+      <h4 style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1.5px;margin:24px 0 12px;">CLASS XII TOPPERS</h4>
+      <div id="toppers-xii-list"></div>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div class="dash-page" id="page-gallery">
+      <div class="dp-header">
+        <div><div class="dp-title">Photo Gallery</div><div class="dp-sub">Upload and manage gallery photos</div></div>
+        <button class="add-btn" onclick="addGalleryItem()">+ Add Photo</button>
+      </div>
+      <div id="gallery-list"></div>
+    </div>
+
+    <!-- SCHOOL INFO PAGE -->
+    <div class="dash-page" id="page-school-info">
+      <div class="dp-header"><div><div class="dp-title">School Information</div><div class="dp-sub">Edit basic school details shown across the website</div></div></div>
+      <div class="edit-card">
+        <div class="ec-header"><div class="ec-title">Basic Details</div></div>
+        <div class="field-row"><div class="field-group"><label>School Name</label><input type="text" id="si-name"></div><div class="field-group"><label>Tagline</label><input type="text" id="si-tagline"></div></div>
+        <div class="field-row"><div class="field-group"><label>Established Year</label><input type="text" id="si-est"></div><div class="field-group"><label>Affiliation</label><input type="text" id="si-affiliation"></div></div>
+        <div class="field-row one"><div class="field-group"><label>Address</label><input type="text" id="si-address"></div></div>
+        <div class="field-row"><div class="field-group"><label>Phone</label><input type="text" id="si-phone"></div><div class="field-group"><label>Email</label><input type="text" id="si-email"></div></div>
+        <div class="field-row"><div class="field-group"><label>Principal Email</label><input type="text" id="si-pemail"></div><div class="field-group"><label>School Hours</label><input type="text" id="si-hours"></div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE -->
+    <div class="dash-page" id="page-settings">
+      <div class="dp-header"><div><div class="dp-title">Settings</div><div class="dp-sub">Admin account and dashboard settings</div></div></div>
+      <div class="settings-grid">
+        <div class="setting-card">
+          <h4>Change Admin Password</h4>
+          <div class="field-group" style="margin-bottom:12px;"><label>Current Password</label><input type="password" id="cur-pwd"></div>
+          <div class="field-group" style="margin-bottom:12px;"><label>New Password</label><input type="password" id="new-pwd" oninput="checkPwdStrength(this.value)"></div>
+          <div class="pwd-strength"><div class="pwd-bar" id="pwd-bar"></div></div>
+          <div class="field-group" style="margin-top:12px;margin-bottom:16px;"><label>Confirm New Password</label><input type="password" id="conf-pwd"></div>
+          <button class="add-btn" onclick="changePwd()">🔐 Update Password</button>
+          <div id="pwd-msg" style="font-size:13px;margin-top:10px;"></div>
+        </div>
+        <div class="setting-card">
+          <h4>Change Admin Username</h4>
+          <div class="field-group" style="margin-bottom:12px;"><label>Current Username</label><input type="text" id="cur-user" placeholder="Current username"></div>
+          <div class="field-group" style="margin-bottom:16px;"><label>New Username</label><input type="text" id="new-user" placeholder="New username"></div>
+          <button class="add-btn" onclick="changeUser()">👤 Update Username</button>
+          <div id="user-msg" style="font-size:13px;margin-top:10px;"></div>
+        </div>
+        <div class="setting-card">
+          <h4>Site Features</h4>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span class="toggle-label">Show Birthday Popup on Homepage</span></div>
+            <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span class="toggle-label">Show Marquee Ticker</span></div>
+            <div class="toggle-wrap"><div class="toggle on" onclick="this.classList.toggle('on')"></div><span class="toggle-label">Show Birthday Section</span></div>
+            <div class="toggle-wrap"><div class="toggle" onclick="this.classList.toggle('on')"></div><span class="toggle-label">Maintenance Mode</span></div>
+          </div>
+        </div>
+        <div class="setting-card">
+          <h4>Data Management</h4>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="add-btn" onclick="exportData()" style="background:var(--navy2);">📤 Export All Data (JSON)</button>
+            <button class="add-btn" style="background:var(--light);color:var(--navy);" onclick="document.getElementById('import-file').click()">📥 Import Data (JSON)</button>
+            <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(this)">
+            <button class="add-btn" style="background:rgba(239,68,68,0.1);color:#ef4444;" onclick="if(confirm('Reset all data to defaults?'))resetData()">🗑️ Reset to Defaults</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dash-main -->
+</div>
+</div><!-- /dashboard -->
+
+<div class="saved-toast" id="saved-toast">✅ All changes saved successfully!</div>
+
+<script src="js/data.js"></script>
+<script>
+// =============================================
+// AUTH
+// =============================================
+const DEFAULT_CREDS = { user: 'admin', pass: 'kkps2025' };
+let creds = JSON.parse(localStorage.getItem('kkps_admin_creds') || JSON.stringify(DEFAULT_CREDS));
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === creds.user && p === creds.pass) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    initDashboard();
+  } else {
+    const err = document.getElementById('login-error');
+    err.style.display = 'block';
+    setTimeout(() => err.style.display = 'none', 3000);
+  }
+}
+
+function logout() {
+  if (confirm('Logout from admin dashboard?')) {
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-pass').value = '';
+  }
+}
+
+// =============================================
+// DATA — work on a local copy
+// =============================================
+let D;
+function loadData() {
+  D = JSON.parse(JSON.stringify(KKPS)); // deep clone
+}
+function saveAll() {
+  // School info
+  D.school.name = v('si-name');
+  D.school.tagline = v('si-tagline');
+  D.school.est = v('si-est');
+  D.school.affiliation = v('si-affiliation');
+  D.school.address = v('si-address');
+  D.school.phone = v('si-phone');
+  D.school.email = v('si-email');
+  D.school.principal_email = v('si-pemail');
+  D.school.hours = v('si-hours');
+  // Save
+  localStorage.setItem('kkps_data', JSON.stringify(D));
+  Object.assign(KKPS, D);
+  const toast = document.getElementById('saved-toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+// =============================================
+// NAVIGATION
+// =============================================
+const pageLabels = {
+  overview: ['Overview', 'Welcome back, Admin'],
+  announcements: ['Announcements', 'Edit scrolling ticker text'],
+  notices: ['Notices & Events', 'Add or remove notices'],
+  birthdays: ['Birthday Entries', 'Manage birthday celebrations'],
+  toppers: ['Toppers', 'Update board exam toppers'],
+  gallery: ['Photo Gallery', 'Upload and manage photos'],
+  'school-info': ['School Information', 'Edit contact and basic details'],
+  settings: ['Settings', 'Password, username and data management']
+};
+
+function gotoPage(id) {
+  document.querySelectorAll('.sb-link').forEach(l => l.classList.toggle('active', l.dataset.page === id));
+  document.querySelectorAll('.dash-page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+  const lbl = pageLabels[id] || [id, ''];
+  document.getElementById('tb-title').textContent = lbl[0];
+  document.getElementById('tb-sub').textContent = lbl[1];
+}
+
+document.querySelectorAll('.sb-link').forEach(l => l.addEventListener('click', () => gotoPage(l.dataset.page)));
+
+// =============================================
+// INIT
+// =============================================
+function initDashboard() {
+  loadData();
+  updateOverview();
+  renderAnnouncements();
+  renderNotices();
+  renderBirthdays();
+  renderToppersX();
+  renderToppersXII();
+  renderGallery();
+  fillSchoolInfo();
+}
+
+function updateOverview() {
+  document.getElementById('ov-bday').textContent = D.birthdays.length;
+  document.getElementById('ov-notices').textContent = D.notices.length;
+  document.getElementById('ov-toppers').textContent = D.toppers_x.length + D.toppers_xii.length;
+  document.getElementById('ov-ann').textContent = D.announcements.length;
+}
+
+// =============================================
+// ANNOUNCEMENTS
+// =============================================
+function renderAnnouncements() {
+  document.getElementById('ann-list').innerHTML = D.announcements.map((a, i) => `
+    <div class="ann-item">
+      <span class="ann-handle">⠿</span>
+      <input type="text" value="${escH(a)}" oninput="D.announcements[${i}]=this.value">
+      <button class="ann-del" onclick="D.announcements.splice(${i},1);renderAnnouncements()">✕</button>
+    </div>`).join('');
+}
+function addAnnouncement() {
+  D.announcements.push('New announcement text here');
+  renderAnnouncements();
+}
+
+// =============================================
+// NOTICES
+// =============================================
+function renderNotices() {
+  const badges = ['Event', 'Important', 'Academic', 'Admissions', 'Holiday'];
+  document.getElementById('notices-list').innerHTML = D.notices.map((n, i) => `
+    <div class="edit-card">
+      <div class="ec-header">
+        <div class="ec-title">Notice #${i + 1}</div>
+        <div class="ec-actions"><button class="del-btn" onclick="D.notices.splice(${i},1);renderNotices()">🗑 Delete</button></div>
+      </div>
+      <div class="field-row three">
+        <div class="field-group"><label>Day</label><input type="text" value="${escH(n.date)}" oninput="D.notices[${i}].date=this.value"></div>
+        <div class="field-group"><label>Month</label><input type="text" value="${escH(n.month)}" oninput="D.notices[${i}].month=this.value"></div>
+        <div class="field-group"><label>Badge</label>
+          <div class="badge-select">${badges.map(b=>`<div class="badge-opt ${b} ${n.badge===b?'selected':''}" onclick="D.notices[${i}].badge='${b}';renderNotices()">${b}</div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="field-row one"><div class="field-group"><label>Title</label><input type="text" value="${escH(n.title)}" oninput="D.notices[${i}].title=this.value"></div></div>
+      <div class="field-row one"><div class="field-group"><label>Description</label><textarea oninput="D.notices[${i}].desc=this.value">${escH(n.desc)}</textarea></div></div>
+    </div>`).join('');
+}
+function addNotice() {
+  D.notices.push({ date: '01', month: 'JAN', title: 'New Notice Title', desc: 'Notice description here', badge: 'Event' });
+  renderNotices();
+}
+
+// =============================================
+// BIRTHDAYS
+// =============================================
+function renderBirthdays() {
+  document.getElementById('bdays-list').innerHTML = D.birthdays.map((b, i) => `
+    <div class="edit-card">
+      <div class="ec-header">
+        <div class="ec-title">🎂 ${escH(b.name)}</div>
+        <div class="ec-actions"><button class="del-btn" onclick="D.birthdays.splice(${i},1);renderBirthdays()">🗑 Delete</button></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Student Name</label><input type="text" value="${escH(b.name)}" oninput="D.birthdays[${i}].name=this.value"></div>
+        <div class="field-group"><label>Class</label><input type="text" value="${escH(b.cls)}" oninput="D.birthdays[${i}].cls=this.value"></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Date (e.g. Feb 27)</label><input type="text" value="${escH(b.date)}" oninput="D.birthdays[${i}].date=this.value"></div>
+        <div class="field-group"><label>Photo</label>
+          <div class="img-upload" id="bday-upload-${i}">
+            <input type="file" accept="image/*" onchange="handleImgUpload(this,'birthdays',${i})">
+            ${b.img ? `<img src="${b.img}" class="img-preview">` : '<span class="up-icon">📷</span>'}
+            <p>${b.img ? 'Click to change photo' : 'Click to upload photo'}</p>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function addBirthday() {
+  D.birthdays.push({ name: 'Student Name', cls: 'Class X-A', date: 'Jan 01', img: '' });
+  renderBirthdays();
+}
+
+// =============================================
+// TOPPERS
+// =============================================
+function renderToppersX() {
+  document.getElementById('toppers-x-list').innerHTML = D.toppers_x.map((t, i) => topperCard(t, i, 'x')).join('');
+}
+function renderToppersXII() {
+  document.getElementById('toppers-xii-list').innerHTML = D.toppers_xii.map((t, i) => topperCard(t, i, 'xii')).join('');
+}
+function topperCard(t, i, cls) {
+  return `<div class="edit-card">
+    <div class="ec-header">
+      <div class="ec-title">#${i + 1} — ${escH(t.name)} — ${escH(t.pct)}%</div>
+      <div class="ec-actions"><button class="del-btn" onclick="D.toppers_${cls}.splice(${i},1);cls==='x'?renderToppersX():renderToppersXII()">🗑</button></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Student Name</label><input type="text" value="${escH(t.name)}" oninput="D.toppers_${cls}[${i}].name=this.value"></div>
+      <div class="field-group"><label>Percentage</label><input type="text" value="${escH(t.pct)}" oninput="D.toppers_${cls}[${i}].pct=this.value"></div>
+    </div>
+    <div class="field-row">
+      <div class="field-group"><label>Year</label><input type="text" value="${escH(t.year)}" oninput="D.toppers_${cls}[${i}].year=this.value"></div>
+      ${cls === 'xii' ? `<div class="field-group"><label>Stream</label><select onchange="D.toppers_xii[${i}].stream=this.value"><option ${t.stream==='Science'?'selected':''}>Science</option><option ${t.stream==='Commerce'?'selected':''}>Commerce</option><option ${t.stream==='Arts'?'selected':''}>Arts</option></select></div>` : '<div></div>'}
+    </div>
+    <div class="field-group"><label>Photo</label>
+      <div class="img-upload">
+        <input type="file" accept="image/*" onchange="handleImgUpload(this,'toppers_${cls}',${i})">
+        ${t.img ? `<img src="${t.img}" class="img-preview">` : '<span class="up-icon">📷</span>'}
+        <p>${t.img ? 'Click to change' : 'Upload student photo'}</p>
+      </div>
+    </div>
+  </div>`;
+}
+function addTopper(cls) {
+  const arr = cls === 'x' ? D.toppers_x : D.toppers_xii;
+  arr.push({ name: 'Student Name', pct: '90.0', year: '2024', img: '', stream: 'Science' });
+  cls === 'x' ? renderToppersX() : renderToppersXII();
+}
+
+// =============================================
+// GALLERY
+// =============================================
+function renderGallery() {
+  document.getElementById('gallery-list').innerHTML = D.gallery.map((g, i) => `
+    <div class="edit-card">
+      <div class="ec-header">
+        <div class="ec-title">${g.emoji || '🖼️'} ${escH(g.label)}</div>
+        <div class="ec-actions"><button class="del-btn" onclick="D.gallery.splice(${i},1);renderGallery()">🗑 Delete</button></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Caption / Label</label><input type="text" value="${escH(g.label)}" oninput="D.gallery[${i}].label=this.value"></div>
+        <div class="field-group"><label>Category</label>
+          <select onchange="D.gallery[${i}].cat=this.value">
+            <option ${g.cat==='events'?'selected':''}>events</option>
+            <option ${g.cat==='sports'?'selected':''}>sports</option>
+            <option ${g.cat==='academics'?'selected':''}>academics</option>
+            <option ${g.cat==='cultural'?'selected':''}>cultural</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group"><label>Upload Photo</label>
+        <div class="img-upload" style="border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+          <input type="file" accept="image/*" onchange="handleImgUpload(this,'gallery',${i})">
+          ${g.img ? `<img src="${g.img}" style="max-height:120px;border-radius:8px;margin-bottom:6px;">` : '<span class="up-icon" style="font-size:36px;">📷</span>'}
+          <p>${g.img ? 'Click to change' : 'Upload gallery photo'}</p>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function addGalleryItem() {
+  D.gallery.push({ label: 'New Photo', emoji: '🖼️', cat: 'events', img: '' });
+  renderGallery();
+}
+
+// =============================================
+// SCHOOL INFO
+// =============================================
+function fillSchoolInfo() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+  set('si-name', D.school.name);
+  set('si-tagline', D.school.tagline);
+  set('si-est', D.school.est);
+  set('si-affiliation', D.school.affiliation);
+  set('si-address', D.school.address);
+  set('si-phone', D.school.phone);
+  set('si-email', D.school.email);
+  set('si-pemail', D.school.principal_email);
+  set('si-hours', D.school.hours);
+}
+
+// =============================================
+// IMAGE UPLOAD
+// =============================================
+function handleImgUpload(input, key, idx) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    D[key][idx].img = e.target.result;
+    if (key === 'birthdays') renderBirthdays();
+    else if (key === 'gallery') renderGallery();
+    else if (key === 'toppers_x') renderToppersX();
+    else if (key === 'toppers_xii') renderToppersXII();
+  };
+  reader.readAsDataURL(file);
+}
+
+// =============================================
+// SETTINGS
+// =============================================
+function changePwd() {
+  const cur = document.getElementById('cur-pwd').value;
+  const nw = document.getElementById('new-pwd').value;
+  const cf = document.getElementById('conf-pwd').value;
+  const msg = document.getElementById('pwd-msg');
+  if (cur !== creds.pass) { msg.style.color = '#ef4444'; msg.textContent = '❌ Current password is wrong'; return; }
+  if (nw.length < 6) { msg.style.color = '#ef4444'; msg.textContent = '❌ Password must be at least 6 characters'; return; }
+  if (nw !== cf) { msg.style.color = '#ef4444'; msg.textContent = '❌ Passwords do not match'; return; }
+  creds.pass = nw;
+  localStorage.setItem('kkps_admin_creds', JSON.stringify(creds));
+  msg.style.color = '#22c55e'; msg.textContent = '✅ Password updated successfully!';
+  ['cur-pwd','new-pwd','conf-pwd'].forEach(id => document.getElementById(id).value = '');
+  setTimeout(() => msg.textContent = '', 3000);
+}
+function changeUser() {
+  const cur = document.getElementById('cur-user').value;
+  const nw = document.getElementById('new-user').value.trim();
+  const msg = document.getElementById('user-msg');
+  if (cur !== creds.user) { msg.style.color = '#ef4444'; msg.textContent = '❌ Current username is wrong'; return; }
+  if (!nw) { msg.style.color = '#ef4444'; msg.textContent = '❌ New username cannot be empty'; return; }
+  creds.user = nw;
+  localStorage.setItem('kkps_admin_creds', JSON.stringify(creds));
+  msg.style.color = '#22c55e'; msg.textContent = '✅ Username updated!';
+  setTimeout(() => msg.textContent = '', 3000);
+}
+function checkPwdStrength(pwd) {
+  const bar = document.getElementById('pwd-bar');
+  let score = 0;
+  if (pwd.length >= 6) score++;
+  if (pwd.length >= 10) score++;
+  if (/[A-Z]/.test(pwd)) score++;
+  if (/[0-9]/.test(pwd)) score++;
+  if (/[^A-Za-z0-9]/.test(pwd)) score++;
+  const w = [0, 20, 40, 65, 85, 100][score];
+  const c = ['#ef4444','#f97316','#eab308','#22c55e','#16a34a'][score - 1] || '#e5e7eb';
+  bar.style.width = w + '%'; bar.style.background = c;
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'kkps-data.json'; a.click();
+}
+function importData(input) {
+  const file = input.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = e => { try { const d = JSON.parse(e.target.result); Object.assign(D, d); initDashboard(); saveAll(); alert('✅ Data imported!'); } catch { alert('❌ Invalid JSON file'); } };
+  r.readAsText(file);
+}
+function resetData() { localStorage.removeItem('kkps_data'); location.reload(); }
+
+// =============================================
+// HELPERS
+// =============================================
+function escH(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Toppers — Kanyakubja Public School</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.toppers-tabs{display:flex;gap:4px;background:rgba(10,22,40,0.08);border-radius:10px;padding:5px;width:fit-content;margin:0 auto 50px;}
+.tab-btn{padding:11px 34px;border:none;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s;background:transparent;color:var(--gray);}
+.tab-btn.active{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(10,22,40,0.2);}
+.toppers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;}
+.topper-card{background:#fff;border-radius:18px;padding:34px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 3px 18px rgba(0,0,0,0.07);transition:all 0.4s;}
+.topper-card:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,0.14);}
+.topper-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;}
+.topper-card.r1::before{background:linear-gradient(90deg,#FFD700,#FFC200);}
+.topper-card.r2::before{background:linear-gradient(90deg,#C0C0C0,#A8A8A8);}
+.topper-card.r3::before{background:linear-gradient(90deg,#CD7F32,#B8692A);}
+.topper-card.rn::before{background:var(--navy);}
+.rank-icon{position:absolute;top:16px;right:16px;font-size:22px;}
+.t-photo{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2));border:4px solid transparent;overflow:hidden;position:relative;}
+.t-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:50%;}
+.r1 .t-photo{border-color:#FFD700;box-shadow:0 0 26px rgba(255,215,0,0.4);}
+.r2 .t-photo{border-color:#C0C0C0;box-shadow:0 0 18px rgba(192,192,192,0.3);}
+.r3 .t-photo{border-color:#CD7F32;}
+.t-name{font-weight:700;font-size:17px;color:var(--navy);}
+.t-info{color:var(--gray);font-size:13px;margin:4px 0 12px;}
+.t-pct{display:inline-block;background:var(--navy);color:var(--gold);font-size:22px;font-weight:800;padding:6px 20px;border-radius:40px;font-family:'Playfair Display',serif;}
+.r1 .t-pct{background:linear-gradient(135deg,#FFD700,#FFA500);color:var(--navy);}
+
+.merit-section{background:var(--navy);padding:80px 60px;margin-top:0;}
+.merit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px;}
+.merit-item{background:rgba(255,255,255,0.04);border:1px solid rgba(200,151,42,0.15);border-radius:12px;padding:20px 16px;display:flex;align-items:center;gap:12px;transition:all 0.3s;}
+.merit-item:hover{background:rgba(200,151,42,0.08);border-color:var(--gold);}
+.merit-num{font-size:26px;font-weight:900;color:var(--gold);font-family:'Playfair Display',serif;min-width:36px;}
+.merit-info h4{color:#fff;font-size:14px;font-weight:600;}
+.merit-info p{color:rgba(255,255,255,0.45);font-size:12px;}
+</style>
+</head>
+<body>
+<nav class="navbar"><a class="nav-logo" href="index.html"><div class="nav-emblem">K</div><div class="nav-title-wrap"><div class="nav-school-name">KANYAKUBJA PUBLIC SCHOOL</div><div class="nav-tagline">EST. 1961 • KANPUR</div></div></a><ul class="nav-menu"></ul><div class="hamburger"><span></span><span></span><span></span></div></nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div><div class="page-header-grid"></div>
+  <div class="page-header-content">
+    <div class="ph-tag">ACADEMIC EXCELLENCE</div>
+    <h1 class="ph-title">Our <span>Toppers</span></h1>
+    <p class="ph-sub">Celebrating brilliance, hard work and dedication</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span class="current">Toppers</span></div>
+  </div>
+</div>
+
+<section class="section" style="background:var(--light);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-tag">BOARD RESULTS 2024</span>
+      <h2 class="section-title">Class X — Top Performers</h2>
+      <div class="section-line center"></div>
+    </div>
+    <div style="text-align:center;"><div class="toppers-tabs"><button class="tab-btn active" onclick="switchTab('x',this)">Class X</button><button class="tab-btn" onclick="switchTab('xii',this)">Class XII</button></div></div>
+    <div id="grid-x" class="toppers-grid"></div>
+    <div id="grid-xii" class="toppers-grid" style="display:none;"></div>
+  </div>
+</section>
+
+<section class="merit-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag" style="color:var(--gold);">MERITORIOUS STUDENTS</span>
+      <h2 class="section-title" style="color:#fff;">Overall Merit List</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="merit-grid" id="merit-grid"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script><script src="js/main.js"></script>
+<script>
+const ranks=['r1','r2','r3','rn','rn','rn'];
+const badges=['🥇','🥈','🥉','4','5','6'];
+function buildGrid(arr,containerId,extra=''){
+  const c=document.getElementById(containerId);
+  c.innerHTML=arr.map((t,i)=>`
+    <div class="topper-card ${ranks[i]||'rn'} reveal" data-delay="${i*0.08}">
+      <div class="rank-icon">${i<3?badges[i]:'⭐'}</div>
+      <div class="t-photo">
+        ${t.img?`<img src="${t.img}" alt="${t.name}">`:''}
+        <span style="${t.img?'display:none':''}">  ${t.name.charAt(0)}</span>
+      </div>
+      <div class="t-name">${t.name}</div>
+      <div class="t-info">${extra||'Class X'} &nbsp;·&nbsp; ${t.year}${t.stream?` &nbsp;·&nbsp; ${t.stream}`:''}</div>
+      <div class="t-pct">${t.pct}%</div>
+    </div>`).join('');
+}
+buildGrid(KKPS.toppers_x,'grid-x','Class X');
+buildGrid(KKPS.toppers_xii,'grid-xii','Class XII');
+
+// Merit combined
+const merit=[...KKPS.toppers_x,...KKPS.toppers_xii].sort((a,b)=>parseFloat(b.pct)-parseFloat(a.pct)).slice(0,8);
+document.getElementById('merit-grid').innerHTML=merit.map((t,i)=>`
+  <div class="merit-item reveal">
+    <div class="merit-num">#${i+1}</div>
+    <div class="merit-info"><h4>${t.name}</h4><p>${t.pct}%${t.stream?' · '+t.stream:' · Class X'}</p></div>
+  </div>`).join('');
+
+function switchTab(cls,btn){
+  document.getElementById('grid-x').style.display=cls==='x'?'grid':'none';
+  document.getElementById('grid-xii').style.display=cls==='xii'?'grid':'none';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  initReveal();
+}
+</script>
+</body>
+</html>
